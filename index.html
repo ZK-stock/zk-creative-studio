@@ -1,1362 +1,371 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZK Creative Studio — Microstock Digital Store</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .animate-modal {
-      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-  </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-3\.5{left:0.875rem}.right-0{right:0px}.right-4{right:1rem}.top-0{top:0px}.top-1\/2{top:50%}.top-20{top:5rem}.left-3{left:0.75rem}.top-3{top:0.75rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[65\]{z-index:65}.z-\[70\]{z-index:70}.z-\[80\]{z-index:80}.col-span-3{grid-column:span 3 / span 3}.col-span-4{grid-column:span 4 / span 4}.col-span-5{grid-column:span 5 / span 5}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-mb-px{margin-bottom:-1px}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-12{margin-top:3rem}.mt-2\.5{margin-top:0.625rem}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.h-1\.5{height:0.375rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-12{height:3rem}.max-h-40{max-height:10rem}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-12{width:3rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-full{--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-1{gap:0.25rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-200\/80{border-color:rgb(191 219 254 / 0.8)}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.border-b-white{--tw-border-opacity:1;border-bottom-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-\[\#0070BA\]{--tw-bg-opacity:1;background-color:rgb(0 112 186 / var(--tw-bg-opacity, 1))}.bg-\[\#F8FAFC\]{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}.bg-blue-50\/80{background-color:rgb(239 246 255 / 0.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900\/45{background-color:rgb(15 23 42 / 0.45)}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/55{background-color:rgb(15 23 42 / 0.55)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.p-0\.5{padding:0.125rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pl-10{padding-left:2.5rem}.pr-4{padding-right:1rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-blue-100 *::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900 *::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.selection\:bg-blue-100::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.file\:mr-3::file-selector-button{margin-right:0.75rem}.file\:rounded-lg::file-selector-button{border-radius:0.5rem}.file\:border-0::file-selector-button{border-width:0px}.file\:bg-blue-600::file-selector-button{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.file\:px-3::file-selector-button{padding-left:0.75rem;padding-right:0.75rem}.file\:py-1\.5::file-selector-button{padding-top:0.375rem;padding-bottom:0.375rem}.file\:text-xs::file-selector-button{font-size:0.75rem;line-height:1rem}.file\:font-bold::file-selector-button{font-weight:700}.file\:text-white::file-selector-button{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.open\:border-blue-300[open]{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.open\:bg-blue-50\/30[open]{background-color:rgb(239 246 255 / 0.3)}.hover\:border-red-200:hover{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#005EA6\]:hover{--tw-bg-opacity:1;background-color:rgb(0 94 166 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:text-red-600:hover{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:file\:bg-blue-700::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.disabled\:opacity-35:disabled{opacity:0.35}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group[open] .group-open\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-blue-700{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-5{grid-column:span 5 / span 5}.sm\:col-span-7{grid-column:span 7 / span 7}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-64{width:16rem}.sm\:w-auto{width:auto}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-6{gap:1.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:w-\[370px\]{width:370px}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}}</style></head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION CONTAINER                                          -->
-  <!-- ===================================================================== -->
-  <div id="toast-container" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
-
-  <!-- ===================================================================== -->
-  <!-- STICKY TOP NAVBAR                                                     -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <a href="#katalog" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-xs group-hover:bg-blue-700 transition-colors">
-          ZK
-        </div>
-        <div class="leading-tight">
-          <div id="header-brand-name" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ZK Creative Studio</div>
-          <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Microstock Automation &amp; Vector Tools</div>
-        </div>
-      </a>
-
-      <!-- Right Action Buttons -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Language Switcher (EN Default / ID) -->
-        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 text-xs font-bold" role="group" aria-label="Language Switcher">
-          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg bg-white text-blue-600 shadow-2xs transition-all">
-            EN
-          </button>
-          <button type="button" id="lang-btn-id" onclick="setLanguage('id')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all">
-            ID
-          </button>
-        </div>
-
-        <button type="button" id="admin-nav-btn" onclick="requestAdminAccess()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all" title="Login Mode Admin">
-          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-          </svg>
-          <span id="admin-nav-label">Admin</span>
-        </button>
-
-        <button type="button" onclick="openOrderHistoryModal()" class="relative flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs transition-all">
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-          </svg>
-          <span id="nav-orders-label" class="hidden sm:inline">My Orders</span>
-          <span id="order-history-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-700">0</span>
-        </button>
-
-        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-          </svg>
-          <span id="nav-cart-label">Cart</span>
-          <span id="nav-cart-badge" class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-white text-blue-700">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT                                                          -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-
-    <!-- Clean Hero Banner -->
-    <section class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="max-w-2xl space-y-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-          <span id="hero-badge-text">Lifetime License • One-Time Payment, No Subscription</span>
-        </div>
-        <h1 id="hero-title-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">Microstock Tools &amp; Extensions Catalog</h1>
-        <p id="hero-desc-text" class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">Add the tools you need to your cart, pay via <strong class="text-slate-800">PayPal (International)</strong> or <strong class="text-slate-800">Bank Mandiri</strong>, and confirm on WhatsApp to receive your access link &amp; files directly via email.</p>
-      </div>
-
-      <!-- 3-Step Trust Strip -->
-      <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0 lg:w-[370px]">
-        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-3 text-center">
-          <div class="w-6 h-6 mx-auto rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center mb-1.5">1</div>
-          <div id="step1-title" class="text-[11px] font-bold text-slate-800">Choose Tools</div>
-          <div id="step1-sub" class="text-[10px] text-slate-500 mt-0.5">Add to cart</div>
-        </div>
-        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-3 text-center">
-          <div class="w-6 h-6 mx-auto rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center mb-1.5">2</div>
-          <div id="step2-title" class="text-[11px] font-bold text-slate-800">PayPal / Bank</div>
-          <div id="step2-sub" class="text-[10px] text-slate-500 mt-0.5">Easy payment</div>
-        </div>
-        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-3 text-center">
-          <div class="w-6 h-6 mx-auto rounded-lg bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center mb-1.5">3</div>
-          <div id="step3-title" class="text-[11px] font-bold text-slate-800">Instant Delivery</div>
-          <div id="step3-sub" class="text-[10px] text-slate-500 mt-0.5">Via Email &amp; WA</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Category Filter & Search Bar -->
-    <section id="katalog" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <!-- Category Tabs -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="setCategoryFilter('all')" id="tab-cat-all" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-2xs transition-all">All Products</button>
-          <button type="button" onclick="setCategoryFilter('Web App')" id="tab-cat-web-app" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 transition-all">Web App</button>
-          <button type="button" onclick="setCategoryFilter('Ekstensi Browser')" id="tab-cat-extension" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 transition-all">Browser Extension</button>
-        </div>
-
-        <!-- Search Input -->
-        <div class="relative w-full sm:w-64">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <input id="search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Search tools or extensions..." class="w-full bg-white border border-slate-200 focus:border-blue-500 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none shadow-2xs">
-        </div>
-      </div>
-
-      <!-- Product Catalog Grid -->
-      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col">
-            <!-- 16:10 Thumbnail -->
-            <div class="relative aspect-[16/10] bg-slate-100 border-b border-slate-100 overflow-hidden group cursor-pointer" onclick="openProductDetail('zk-web-metadata')">
-              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EZK%20Web%20Metadata%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="ZK Web Metadata" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EZK%20Web%20Metadata%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/80 text-slate-700 text-[11px] font-bold shadow-2xs">
-                  Web App
-                </span>
-                <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs">BEST SELLER</span>
-              </div>
-            </div>
-
-            <!-- Body -->
-            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug cursor-pointer hover:text-blue-600 transition-colors" onclick="openProductDetail('zk-web-metadata')">
-                    ZK Web Metadata
-                  </h2>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-lg sm:text-xl font-extrabold text-blue-600">$3</div>
-                    <div class="text-[10px] font-semibold text-slate-400">Rp30.000 IDR • One-time payment</div>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                  AI-powered title, description &amp; keyword generator for images and videos, complete with multi-platform CSV export (Adobe Stock, Shutterstock, Vecteezy) and direct Vecteezy metadata embedding.
-                </p>
-
-                
-                  <ul class="space-y-1.5 pt-1">
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>AI title, description &amp; ranked keyword generator for images and videos</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Ready-to-upload CSV export (Adobe Stock, Shutterstock, Vecteezy) &amp; Vecteezy embed</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Runs directly in your browser using your own free Gemini API key</span>
-                      </li>
-                    
-                  </ul>
-                
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="pt-3 border-t border-slate-100 grid grid-cols-12 gap-2">
-                <button type="button" onclick="openProductDetail('zk-web-metadata')" class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
-                  Details
-                </button>
-                <button type="button" onclick="addToCart('zk-web-metadata')" class="col-span-5 py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold transition-all">
-                  + Cart
-                </button>
-                <button type="button" onclick="buyNowSingle('zk-web-metadata')" class="col-span-4 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition-all">
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col">
-            <!-- 16:10 Thumbnail -->
-            <div class="relative aspect-[16/10] bg-slate-100 border-b border-slate-100 overflow-hidden group cursor-pointer" onclick="openProductDetail('adobe-stock-extension')">
-              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAdobe%20Stock%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Adobe Stock Extension" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAdobe%20Stock%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/80 text-slate-700 text-[11px] font-bold shadow-2xs">
-                  Browser Extension
-                </span>
-                
-              </div>
-            </div>
-
-            <!-- Body -->
-            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug cursor-pointer hover:text-blue-600 transition-colors" onclick="openProductDetail('adobe-stock-extension')">
-                    Adobe Stock Extension
-                  </h2>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-lg sm:text-xl font-extrabold text-blue-600">$3</div>
-                    <div class="text-[10px] font-semibold text-slate-400">Rp30.000 IDR • One-time payment</div>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                  Browser extension for Chrome, Kiwi, and Quetta Browser that automatically fills titles, keywords, categories, and AI release disclosures right on the Adobe Stock contributor portal.
-                </p>
-
-                
-                  <ul class="space-y-1.5 pt-1">
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Auto-fill titles, keywords, categories &amp; AI release settings on Adobe Stock</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Compatible with Chrome/Edge on Desktop and Kiwi / Quetta Browser on Android</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>One-time payment lifetime license with unlimited usage</span>
-                      </li>
-                    
-                  </ul>
-                
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="pt-3 border-t border-slate-100 grid grid-cols-12 gap-2">
-                <button type="button" onclick="openProductDetail('adobe-stock-extension')" class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
-                  Details
-                </button>
-                <button type="button" onclick="addToCart('adobe-stock-extension')" class="col-span-5 py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold transition-all">
-                  + Cart
-                </button>
-                <button type="button" onclick="buyNowSingle('adobe-stock-extension')" class="col-span-4 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition-all">
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col">
-            <!-- 16:10 Thumbnail -->
-            <div class="relative aspect-[16/10] bg-slate-100 border-b border-slate-100 overflow-hidden group cursor-pointer" onclick="openProductDetail('pngtree-extension')">
-              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EPngtree%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Pngtree Extension" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EPngtree%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/80 text-slate-700 text-[11px] font-bold shadow-2xs">
-                  Browser Extension
-                </span>
-                
-              </div>
-            </div>
-
-            <!-- Body -->
-            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug cursor-pointer hover:text-blue-600 transition-colors" onclick="openProductDetail('pngtree-extension')">
-                    Pngtree Extension
-                  </h2>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-lg sm:text-xl font-extrabold text-blue-600">$3</div>
-                    <div class="text-[10px] font-semibold text-slate-400">Rp30.000 IDR • One-time payment</div>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                  Browser automation extension for Pngtree uploads—featuring instant AI metadata &amp; tag generation, smart category matching, and faster batch upload workflows.
-                </p>
-
-                
-                  <ul class="space-y-1.5 pt-1">
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Automated metadata &amp; tag generation optimized for Pngtree guidelines</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Fast category selection &amp; streamlined batch upload workflow</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Supports Desktop browsers as well as Kiwi/Quetta Browser on Android</span>
-                      </li>
-                    
-                  </ul>
-                
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="pt-3 border-t border-slate-100 grid grid-cols-12 gap-2">
-                <button type="button" onclick="openProductDetail('pngtree-extension')" class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
-                  Details
-                </button>
-                <button type="button" onclick="addToCart('pngtree-extension')" class="col-span-5 py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold transition-all">
-                  + Cart
-                </button>
-                <button type="button" onclick="buyNowSingle('pngtree-extension')" class="col-span-4 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition-all">
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col">
-            <!-- 16:10 Thumbnail -->
-            <div class="relative aspect-[16/10] bg-slate-100 border-b border-slate-100 overflow-hidden group cursor-pointer" onclick="openProductDetail('auto-vector')">
-              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAuto%20Vector%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Auto Vector" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAuto%20Vector%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/80 text-slate-700 text-[11px] font-bold shadow-2xs">
-                  Web App
-                </span>
-                <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs">LIFETIME</span>
-              </div>
-            </div>
-
-            <!-- Body -->
-            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug cursor-pointer hover:text-blue-600 transition-colors" onclick="openProductDetail('auto-vector')">
-                    Auto Vector
-                  </h2>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-lg sm:text-xl font-extrabold text-blue-600">$5</div>
-                    <div class="text-[10px] font-semibold text-slate-400">Rp50.000 IDR • One-time payment</div>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                  Clean flat-vector generator &amp; converter (ready for SVG/EPS export) without time-consuming manual tracing in Adobe Illustrator or CorelDRAW.
-                </p>
-
-                
-                  <ul class="space-y-1.5 pt-1">
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Generate clean, crisp flat-vector illustrations without manual tracing</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Ready-to-export SVG/EPS files for Illustrator, CorelDRAW, or microstock</span>
-                      </li>
-                    
-                      <li class="flex items-start gap-2 text-xs text-slate-600">
-                        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>One-time payment lifetime access with no recurring subscription fees</span>
-                      </li>
-                    
-                  </ul>
-                
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="pt-3 border-t border-slate-100 grid grid-cols-12 gap-2">
-                <button type="button" onclick="openProductDetail('auto-vector')" class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
-                  Details
-                </button>
-                <button type="button" onclick="addToCart('auto-vector')" class="col-span-5 py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold transition-all">
-                  + Cart
-                </button>
-                <button type="button" onclick="buyNowSingle('auto-vector')" class="col-span-4 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition-all">
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- FAQ SECTION (FREQUENTLY ASKED QUESTIONS)                            -->
-    <!-- =================================================================== -->
-    <section id="faq" class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-100 pb-4">
-        <div>
-          <div id="faq-eyebrow" class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Help &amp; Information</div>
-          <h2 id="faq-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Frequently Asked Questions (FAQ)</h2>
-        </div>
-        <p id="faq-subtitle" class="text-xs text-slate-500">Quick answers before you place your order</p>
-      </div>
-
-      <div id="faq-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <details class="group bg-[#F8FAFC] border border-slate-200/90 open:border-blue-300 open:bg-blue-50/30 rounded-2xl p-4 transition-all" open="">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-800">
-            <span>Do I need my own Gemini API Key &amp; is it free?</span>
-            <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 group-open:text-blue-600 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </summary>
-          <p class="mt-2.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200/70 pt-2.5">
-            Yes, several tools use your own Gemini API Key which can be created <strong>100% free</strong> in Google AI Studio. Everything runs directly in your browser without sending your key to any third-party server, and a step-by-step setup guide is included.
-          </p>
-        </details>
-      
-        <details class="group bg-[#F8FAFC] border border-slate-200/90 open:border-blue-300 open:bg-blue-50/30 rounded-2xl p-4 transition-all" open="">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-800">
-            <span>Can these tools be used on Android phones as well as PC/Laptop?</span>
-            <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 group-open:text-blue-600 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </summary>
-          <p class="mt-2.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200/70 pt-2.5">
-            Yes! Our <strong>Web Apps</strong> (ZK Web Metadata &amp; Auto Vector) run directly in mobile and desktop browsers. Our <strong>Browser Extensions</strong> support Google Chrome/Edge on PC as well as <strong>Kiwi Browser / Quetta Browser</strong> on Android.
-          </p>
-        </details>
-      
-        <details class="group bg-[#F8FAFC] border border-slate-200/90 open:border-blue-300 open:bg-blue-50/30 rounded-2xl p-4 transition-all">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-800">
-            <span>How fast will I receive the files/access after payment?</span>
-            <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 group-open:text-blue-600 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </summary>
-          <p class="mt-2.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200/70 pt-2.5">
-            Once you complete your PayPal or Bank Mandiri transfer and send confirmation via WhatsApp, your access link/files and tutorial videos will be sent to your email &amp; WhatsApp (typically within 5–30 minutes during active hours).
-          </p>
-        </details>
-      
-        <details class="group bg-[#F8FAFC] border border-slate-200/90 open:border-blue-300 open:bg-blue-50/30 rounded-2xl p-4 transition-all">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-800">
-            <span>Is the license a one-time payment (Lifetime)?</span>
-            <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 group-open:text-blue-600 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </summary>
-          <p class="mt-2.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200/70 pt-2.5">
-            Yes, all products at ZK Creative Studio come with a <strong>one-time payment for lifetime access</strong> with zero monthly or annual subscription fees, including technical support via WhatsApp.
-          </p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- CLEAN FOOTER                                                          -->
-  <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200/80 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3 text-center sm:text-left">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-          ZK
-        </div>
-        <div>
-          <div id="footer-brand-name" class="text-sm font-bold text-slate-800">ZK Creative Studio</div>
-          <div class="text-xs text-slate-500">
-            <span id="footer-copyright">© 2026 ZK Creative Studio. All rights reserved.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <button type="button" onclick="requestAdminAccess()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold transition-all">
-          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-          </svg>
-          <span id="footer-admin-label">Admin Login</span>
-        </button>
-
-        <a id="footer-wa-btn" href="https://wa.me/6289687204693?text=Hello%20ZK%20Creative%20Studio%2C%20I%20have%20a%20question%20about%20your%20microstock%20tools." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition-all">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="footer-wa-label">WhatsApp Support</span>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- PRODUCT DETAIL MODAL                                                  -->
-  <!-- ===================================================================== -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
-    <div id="detail-modal-card" class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl my-auto animate-modal"></div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
-  <!-- ===================================================================== -->
-  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-xs transition-opacity"></div>
-
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#F8FAFC] border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- Drawer Header -->
-    <div class="px-5 py-4 bg-white border-b border-slate-200 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <h2 id="drawer-title" class="font-extrabold text-slate-900 text-base">Shopping Cart</h2>
-        <span id="drawer-cart-count" class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">0</span>
-      </div>
-      <button type="button" onclick="toggleCart(false)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Drawer Items & Smart Cross-Sell -->
-    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-      <div id="cart-items-container" class="space-y-2.5">
-          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-3">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-              </svg>
-            </div>
-            <div class="text-sm font-bold text-slate-800">Your cart is empty</div>
-            <p class="text-xs text-slate-500">Select a microstock extension or web app to start your order.</p>
-          </div>
-        </div>
-      <div id="cart-upsell-box" class="hidden bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3.5"></div>
-    </div>
-
-    <!-- Drawer Footer Summary -->
-    <div id="cart-footer" class="hidden p-5 bg-white border-t border-slate-200 space-y-3.5">
-      <div class="space-y-1.5 text-xs sm:text-sm">
-        <div class="flex justify-between text-slate-500">
-          <span id="cart-subtotal-label">Product Subtotal</span>
-          <span id="cart-subtotal" class="font-mono font-semibold text-slate-800">$0</span>
-        </div>
-        <div class="flex justify-between text-slate-500">
-          <span id="cart-note-label">Payment Method</span>
-          <span id="cart-note-val" class="text-xs font-medium text-blue-600">PayPal (USD) or Bank Mandiri (IDR)</span>
-        </div>
-        <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
-          <span id="cart-total-label" class="font-bold text-slate-900">Estimated Total</span>
-          <span id="cart-estimated-total" class="font-mono text-lg font-extrabold text-blue-600">$0</span>
-        </div>
-      </div>
-
-      <button type="button" onclick="openCheckoutModal()" class="w-full py-3.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
-        <span id="cart-checkout-btn-label">Proceed to Checkout</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-        </svg>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ===================================================================== -->
-  <!-- CHECKOUT MODAL (PAYPAL INTERNATIONAL + BANK MANDIRI + WHATSAPP)       -->
-  <!-- ===================================================================== -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl my-auto animate-modal">
-      <!-- Header -->
-      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <h3 id="checkout-modal-title" class="font-extrabold text-slate-900 text-base sm:text-lg">Order Checkout</h3>
-          <span id="checkout-order-id-pill" class="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 font-mono text-xs font-bold text-blue-700">#ZK-000000</span>
-        </div>
-        <button type="button" onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-5">
-        <!-- Step 1: Buyer Data -->
-        <div class="space-y-3">
-          <div id="checkout-step1-title" class="text-xs font-extrabold uppercase tracking-wider text-blue-600">1. File &amp; Access Delivery Details</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="sm:col-span-2">
-              <label id="label-buyer-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-              <input id="buyer-name" type="text" oninput="updateWhatsAppPreview()" placeholder="Enter your full name" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none">
-            </div>
-            <div>
-              <label id="label-buyer-email" class="block text-xs font-semibold text-slate-700 mb-1">Delivery Email Address *</label>
-              <input id="buyer-email" type="email" oninput="updateWhatsAppPreview()" placeholder="name@email.com" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none">
-            </div>
-            <div>
-              <label id="label-buyer-wa" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number (with country code) *</label>
-              <input id="buyer-wa" type="tel" oninput="updateWhatsAppPreview()" placeholder="+1 555 123 4567 / +62 812..." class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none">
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Order Summary & Payment Method Switcher -->
-        <div class="space-y-3">
-          <div id="checkout-step2-title" class="text-xs font-extrabold uppercase tracking-wider text-blue-600">2. Select Payment Method</div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <!-- PayPal Tab -->
-            <button type="button" id="pay-tab-paypal" onclick="selectPaymentMethod('paypal')" class="p-3 rounded-xl bg-blue-50 border-2 border-blue-600 flex items-center justify-between text-left transition-all">
-              <div>
-                <div class="text-xs font-extrabold text-blue-900">PayPal (USD)</div>
-                <div id="pay-tab-paypal-sub" class="text-[11px] text-blue-700">International Buyers</div>
-              </div>
-              <span id="pay-dot-paypal" class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-            </button>
-
-            <!-- Bank Mandiri Tab -->
-            <button type="button" id="pay-tab-mandiri" onclick="selectPaymentMethod('mandiri')" class="p-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 flex items-center justify-between text-left transition-all">
-              <div>
-                <div class="text-xs font-bold text-slate-800">Bank Mandiri (IDR)</div>
-                <div id="pay-tab-mandiri-sub" class="text-[11px] text-slate-500">Indonesia Bank Transfer</div>
-              </div>
-              <span id="pay-dot-mandiri" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-            </button>
-          </div>
-
-          <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 space-y-3.5">
-            <div id="checkout-items-summary" class="space-y-1.5 text-xs text-slate-600 border-b border-slate-200 pb-3"></div>
-
-            <!-- PAYPAL PAYMENT PANEL -->
-            <div id="panel-pay-paypal" class="space-y-3">
-              <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600">PayPal Account Email</div>
-                  <div id="paypal-email-display" class="font-mono text-sm sm:text-base font-extrabold text-slate-900 truncate mt-0.5">muhimrone@gmail.com</div>
-                  <div id="paypal-note-sub" class="text-[11px] text-slate-500 mt-0.5">Send payment in USD via PayPal (Friends &amp; Family or Goods/Services)</div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button type="button" onclick="copyPayPalEmail()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all">
-                    <span id="btn-copy-paypal">Copy PayPal Email</span>
-                  </button>
-                  <a id="paypal-me-link-btn" href="#" target="_blank" rel="noopener" class="hidden px-3.5 py-2 rounded-xl bg-[#0070BA] hover:bg-[#005EA6] text-white text-xs font-bold transition-all">
-                    Pay via PayPal.Me
-                  </a>
-                </div>
-              </div>
-
-              <div class="bg-blue-600 text-white rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div id="paypal-total-label" class="text-[11px] text-blue-100 font-medium">Total PayPal Payment (USD)</div>
-                  <div id="checkout-total-paypal" class="font-mono text-xl sm:text-2xl font-extrabold tracking-tight">$0.00</div>
-                </div>
-                <button type="button" onclick="copyPayPalAmount()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-blue-50 text-blue-700 text-xs font-extrabold transition-all shrink-0">
-                  <span id="btn-copy-usd">Copy USD Amount</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- BANK MANDIRI PAYMENT PANEL -->
-            <div id="panel-pay-mandiri" class="hidden space-y-3">
-              <div class="flex items-center justify-between text-xs">
-                <span id="mandiri-unique-label" class="text-slate-600">Verification Unique Code</span>
-                <span id="checkout-unique-badge" class="font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">+Rp0</span>
-              </div>
-
-              <!-- Rekening Box -->
-              <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div id="mandiri-bank-label" class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Bank Mandiri</div>
-                  <div id="mandiri-acc-display" class="font-mono text-base sm:text-lg font-extrabold text-slate-900 tracking-wide mt-0.5">1640004580926</div>
-                  <div class="text-xs text-slate-500">a.n. <span id="mandiri-holder-display" class="font-semibold text-slate-700">MUHAMAD IMRON</span></div>
-                </div>
-                <button type="button" onclick="copyBankAccount()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all shrink-0">
-                  <span id="btn-copy-acc">Copy Account No.</span>
-                </button>
-              </div>
-
-              <!-- Exact Total Box -->
-              <div class="bg-blue-600 text-white rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div id="mandiri-total-label" class="text-[11px] text-blue-100 font-medium">Exact Transfer Amount (incl. unique code)</div>
-                  <div id="checkout-total-mandiri" class="font-mono text-xl sm:text-2xl font-extrabold tracking-tight">Rp0</div>
-                </div>
-                <button type="button" onclick="copyExactAmount()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-blue-50 text-blue-700 text-xs font-extrabold transition-all shrink-0">
-                  <span id="btn-copy-idr">Copy Exact Amount</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3: Live Preview of WhatsApp Message -->
-        <div class="space-y-2">
-          <div id="checkout-step3-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">3. WhatsApp Confirmation Message Preview</div>
-          <pre id="wa-message-preview" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-[11px] sm:text-xs font-mono text-slate-700 whitespace-pre-wrap leading-relaxed max-h-40 overflow-y-auto">Hello ZK Creative Studio! I have sent a PayPal payment for the following order:
-
-*Order ID:* #ZK-427755
-*Name:* [Full Name]
-*Delivery Email:* [Delivery Email]
-*WhatsApp:* [WhatsApp Number]
-
-*Ordered Products:*
-
-
-*Total Paid (PayPal):* $0 USD
-*PayPal Account:* zkcreativestudio@gmail.com
-
-I have attached my PayPal payment screenshot. Please send the access link/files to my email above. Thank you!</pre>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button type="button" onclick="submitWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2">
-            <span id="checkout-submit-label">Confirm on WhatsApp</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-            </svg>
-          </button>
-
-          <button type="button" onclick="submitEmailOrder()" class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-            <span id="checkout-submit-email-label">Confirm via Email</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- "MY ORDERS" ORDER HISTORY MODAL                                       -->
-  <!-- ===================================================================== -->
-  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-xl max-h-[88vh] overflow-y-auto shadow-2xl my-auto animate-modal">
-      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-        <div>
-          <h3 id="history-modal-title" class="font-extrabold text-slate-900 text-base">My Orders</h3>
-          <p id="history-modal-sub" class="text-[11px] text-slate-500">Order history saved locally in your browser</p>
-        </div>
-        <button type="button" onclick="closeOrderHistoryModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div id="order-history-list" class="p-5 space-y-3 bg-[#F8FAFC]"></div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ADMIN PIN VERIFICATION MODAL                                          -->
-  <!-- ===================================================================== -->
-  <div id="admin-pin-modal" class="fixed inset-0 z-[70] items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs hidden">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-sm p-6 shadow-2xl animate-modal">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-slate-800 text-base">Login Mode Admin</h3>
-            <p class="text-[11px] text-slate-500">Kelola produk, foto &amp; rekening toko</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeAdminPinModal()" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <form onsubmit="event.preventDefault(); verifyAdminPin();" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Masukkan PIN Admin</label>
-          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" class="w-full bg-slate-50 border border-slate-300 focus:border-blue-500 focus:bg-white rounded-xl px-4 py-2.5 text-center font-mono text-lg tracking-widest text-slate-800 outline-none">
-          <p id="admin-pin-hint" class="text-[11px] text-slate-500 mt-1.5">Khusus pemilik toko. PIN dapat diubah kapan saja di menu Pengaturan.</p>
-        </div>
-        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-2xs transition-all">
-          Buka Panel Admin
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- BUILT-IN VISUAL ADMIN PANEL MODAL                                     -->
-  <!-- ===================================================================== -->
-  <div id="admin-panel-modal" class="fixed inset-0 z-[65] items-center justify-center p-2 sm:p-5 bg-slate-900/55 backdrop-blur-xs overflow-y-auto hidden">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-5xl max-h-[94vh] flex flex-col shadow-2xl my-auto animate-modal overflow-hidden">
-      <!-- Top Bar -->
-      <div class="px-4 sm:px-6 py-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider">Visual CMS</span>
-            <span class="text-xs text-slate-500">GitHub Pages Static Exporter</span>
-          </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">Panel Admin ZK Creative Studio</h3>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold transition-all">
-            <span id="admin-logout-label">Keluar Admin</span>
-          </button>
-          <button type="button" id="admin-reset-btn" onclick="resetStoreDefaults()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 border border-slate-200 hover:border-red-200 text-slate-600 hover:text-red-600 text-xs font-semibold transition-all">
-            Reset Default
-          </button>
-          <button type="button" onclick="exportAndDownloadHTML()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-emerald-600/20 flex items-center gap-2 transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-            </svg>
-            <span id="admin-export-label">Simpan &amp; Download index.html</span>
-          </button>
-          <button type="button" onclick="closeAdminPanel()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800" title="Tutup Panel Admin">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Info Banner Cara Publish -->
-      <div class="px-4 sm:px-6 py-2.5 bg-blue-50/80 border-b border-blue-100 text-[11px] sm:text-xs text-blue-800 flex items-center justify-between gap-2">
-        <span><strong>Cara Publish ke Website Online:</strong> Setelah edit produk/gambar, klik tombol hijau <strong>Simpan &amp; Download index.html</strong>, lalu unggah file tersebut untuk menggantikan <code>index.html</code> di GitHub Anda.</span>
-      </div>
-
-      <!-- Navigation Tabs -->
-      <div class="px-4 sm:px-6 pt-3 bg-[#F8FAFC] border-b border-slate-200 flex items-center gap-2">
-        <button type="button" id="admin-tab-products" onclick="switchAdminTab('products')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800">
-          1. Kelola Produk &amp; Gambar
-        </button>
-        <button type="button" id="admin-tab-settings" onclick="switchAdminTab('settings')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white border border-b-white border-slate-200 text-blue-600 -mb-px">
-          2. Pengaturan Toko &amp; Rekening
-        </button>
-      </div>
-
-      <!-- Scrollable Body -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F8FAFC]">
-        <!-- TAB 1: KELOLA PRODUK -->
-        <div id="admin-view-products" class="grid grid-cols-1 lg:grid-cols-12 gap-6 hidden">
-          <!-- Left: Product List & Reorder -->
-          <div class="lg:col-span-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Daftar Produk (<span id="admin-product-count">4</span>)</h4>
-              <button type="button" onclick="startNewProductForm()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all">
-                + Tambah Produk Baru
-              </button>
-            </div>
-            <div id="admin-product-list" class="space-y-2.5">
-          <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-12 h-8 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EZK%20Web%20Metadata%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="ZK Web Metadata" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EZK%20Web%20Metadata%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover">
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">ZK Web Metadata</div>
-                <div class="font-mono text-[11px] font-semibold text-blue-600">$3 / Rp30.000</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="moveProductOrder(0, -1)" disabled="" title="Geser Naik" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↑
-              </button>
-              <button type="button" onclick="moveProductOrder(0, 1)" title="Geser Turun" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↓
-              </button>
-              <button type="button" onclick="editProductInAdmin('zk-web-metadata')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="deleteProductFromAdmin('zk-web-metadata')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">
-                Hapus
-              </button>
-            </div>
-          </div>
-        
-          <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-12 h-8 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAdobe%20Stock%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Adobe Stock Extension" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAdobe%20Stock%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover">
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">Adobe Stock Extension</div>
-                <div class="font-mono text-[11px] font-semibold text-blue-600">$3 / Rp30.000</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="moveProductOrder(1, -1)" title="Geser Naik" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↑
-              </button>
-              <button type="button" onclick="moveProductOrder(1, 1)" title="Geser Turun" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↓
-              </button>
-              <button type="button" onclick="editProductInAdmin('adobe-stock-extension')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="deleteProductFromAdmin('adobe-stock-extension')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">
-                Hapus
-              </button>
-            </div>
-          </div>
-        
-          <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-12 h-8 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EPngtree%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Pngtree Extension" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EFF6FF%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DBEAFE%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%232563EB%22%20text-anchor%3D%22middle%22%3EEkstensi%20Browser%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EPngtree%20Extension%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%232563EB%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover">
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">Pngtree Extension</div>
-                <div class="font-mono text-[11px] font-semibold text-blue-600">$3 / Rp30.000</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="moveProductOrder(2, -1)" title="Geser Naik" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↑
-              </button>
-              <button type="button" onclick="moveProductOrder(2, 1)" title="Geser Turun" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↓
-              </button>
-              <button type="button" onclick="editProductInAdmin('pngtree-extension')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="deleteProductFromAdmin('pngtree-extension')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">
-                Hapus
-              </button>
-            </div>
-          </div>
-        
-          <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-12 h-8 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAuto%20Vector%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Auto Vector" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%20viewBox%3D%220%200%20640%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F0FDF4%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22552%22%20height%3D%22316%22%20rx%3D%2222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23EF4444%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%23F59E0B%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22116%22%20cy%3D%2270%22%20r%3D%226%22%20fill%3D%22%2310B981%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22106%22%20width%3D%22120%22%20height%3D%2226%22%20rx%3D%228%22%20fill%3D%22%23DCFCE7%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22132%22%20y%3D%22123%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%23059669%22%20text-anchor%3D%22middle%22%3EWeb%20App%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2272%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%20fill%3D%22%230F172A%22%3EAuto%20Vector%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22204%22%20width%3D%22340%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23E2E8F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22228%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F1F5F9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%22274%22%20width%3D%22150%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%23059669%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22147%22%20y%3D%22298%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EZK%20Creative%20Studio%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E';" class="w-full h-full object-cover">
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">Auto Vector</div>
-                <div class="font-mono text-[11px] font-semibold text-blue-600">$5 / Rp50.000</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="moveProductOrder(3, -1)" title="Geser Naik" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↑
-              </button>
-              <button type="button" onclick="moveProductOrder(3, 1)" disabled="" title="Geser Turun" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-600 text-xs font-bold">
-                ↓
-              </button>
-              <button type="button" onclick="editProductInAdmin('auto-vector')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="deleteProductFromAdmin('auto-vector')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">
-                Hapus
-              </button>
-            </div>
-          </div>
-        </div>
-          </div>
-
-          <!-- Right: Product Add/Edit Form -->
-          <div class="lg:col-span-7">
-            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h4 id="admin-form-title" class="font-extrabold text-slate-800 text-sm sm:text-base">Add New Product</h4>
-                <button type="button" id="admin-cancel-edit-btn" onclick="startNewProductForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 font-semibold">
-                  Batal Edit
-                </button>
-              </div>
-
-              <input type="hidden" id="edit-prod-id" value="">
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Produk *</label>
-                  <input id="edit-prod-name" type="text" placeholder="Contoh: ZK Web Metadata" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-sm text-slate-800 outline-none">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Indonesia (Rp) *</label>
-                  <input id="edit-prod-price" type="number" min="0" step="1000" placeholder="30000" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 font-mono text-sm text-slate-800 outline-none">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Harga PayPal / Internasional (USD $) *</label>
-                  <input id="edit-prod-price-usd" type="number" min="0" step="0.5" placeholder="3" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 font-mono text-sm text-slate-800 outline-none">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
-                  <select id="edit-prod-category" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-sm text-slate-800 outline-none">
-                    <option value="Web App">Web App</option>
-                    <option value="Ekstensi Browser">Ekstensi Browser</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Label Badge (Opsional)</label>
-                  <input id="edit-prod-badge" type="text" placeholder="Contoh: BEST SELLER, LIFETIME" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-sm text-slate-800 outline-none">
-                </div>
-
-                <!-- DUAL IMAGE INPUT SECTION -->
-                <div class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <label class="text-xs font-bold text-slate-800">Gambar Thumbnail Produk (Rasio 16:10)</label>
-                    <span class="text-[10px] text-blue-600 font-semibold">Otomatis Kompres Ringan</span>
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                    <div class="sm:col-span-5">
-                      <div id="edit-prod-img-preview" class="w-full aspect-[16/10] rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center"><span class="text-[11px] text-slate-400">Pratinjau Gambar</span></div>
-                    </div>
-
-                    <div class="sm:col-span-7 space-y-2.5">
-                      <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opsi A: Upload Langsung dari HP / Komputer</label>
-                        <input id="edit-prod-img-file" type="file" accept="image/*" onchange="handleAdminImageUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
-                      </div>
-
-                      <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opsi B: Atau Ketik Path Folder / URL Gambar</label>
-                        <input id="edit-prod-img-path" type="text" placeholder="aset/nama-gambar.png" oninput="handleAdminImagePathInput(this.value)" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-lg px-3 py-1.5 font-mono text-xs text-slate-800 outline-none">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Bahasa Inggris (Default Halaman Utama)</label>
-                  <textarea id="edit-prod-desc-en" rows="2" placeholder="Describe this product in English for international visitors..." class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none"></textarea>
-                </div>
-
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Bahasa Indonesia</label>
-                  <textarea id="edit-prod-desc" rows="2" placeholder="Jelaskan kegunaan utama produk ini dalam Bahasa Indonesia..." class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none"></textarea>
-                </div>
-
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Key Features — English (Comma-separated)</label>
-                  <textarea id="edit-prod-features-en" rows="2" placeholder="Example: AI title &amp; keyword generator, Multi-platform CSV export, One-time lifetime license" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none"></textarea>
-                </div>
-
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Poin Fitur Utama — Bahasa Indonesia (Pisahkan dengan koma)</label>
-                  <textarea id="edit-prod-features" rows="2" placeholder="Contoh: Generator judul &amp; keyword AI, Ekspor CSV multi-platform, Lisensi lifetime sekali bayar" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none"></textarea>
-                </div>
-              </div>
-
-              <div class="pt-2 flex items-center justify-end gap-2">
-                <button type="button" onclick="saveProductFromAdmin()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-2xs transition-all">
-                  Simpan Produk ke Katalog
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: PENGATURAN TOKO & REKENING -->
-        <div id="admin-view-settings" class="max-w-2xl mx-auto">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
-            <h4 class="font-extrabold text-slate-800 text-base border-b border-slate-100 pb-3">Pengaturan Toko, PayPal, Rekening Mandiri &amp; PIN</h4>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Toko</label>
-                <input id="set-store-name" type="text" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Admin (Awali 62)</label>
-                <input id="set-wa-number" type="text" placeholder="6281234567890" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Admin (Tujuan Konfirmasi Email)</label>
-                <input id="set-admin-email" type="email" placeholder="zkcreativestudio@gmail.com" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Akun PayPal (Pembeli Luar Negeri)</label>
-                <input id="set-paypal-email" type="email" placeholder="email-paypal@gmail.com" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Link PayPal.Me (Opsional)</label>
-                <input id="set-paypal-me" type="text" placeholder="https://paypal.me/username" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Bank Lokal</label>
-                <input id="set-bank-name" type="text" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rekening</label>
-                <input id="set-acc-number" type="text" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pemilik Rekening (a.n.)</label>
-                <input id="set-acc-holder" type="text" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">PIN Login Admin</label>
-                <input id="set-admin-pin" type="text" maxlength="12" class="w-full bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none">
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 flex justify-end">
-              <button type="button" onclick="saveStoreSettingsFromAdmin()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-2xs transition-all">
-                Simpan Pengaturan Toko
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- BAKED STORE DATA SCRIPT (UPDATED AUTOMATICALLY UPON EXPORT)           -->
-  <!-- ===================================================================== -->
-  <script id="store-data-script">
-    const DEFAULT_STORE_CONFIG = {
-  "storeName": "ZK Creative Studio",
-  "whatsappNumber": "6289687204693",
-  "adminEmail": "muhimrone@gmail.com",
-  "paypalEmail": "muhimrone@gmail.com",
-  "paypalMe": "",
-  "bankName": "Bank Mandiri",
-  "accountNumber": "1640004580926",
-  "accountHolder": "MUHAMAD IMRON",
-  "adminPin": "101015"
-};
-
-    const DEFAULT_PRODUCTS = [
-  {
-    "id": "zk-web-metadata",
-    "name": "ZK Web Metadata",
-    "price": 30000,
-    "priceUsd": 3,
-    "badge": "BEST SELLER",
-    "badgeId": "TERLARIS",
-    "category": "Web App",
-    "image": "aset/zk-metadata.png",
-    "shortDescEn": "AI-powered title, description & keyword generator for images and videos, complete with multi-platform CSV export (Adobe Stock, Shutterstock, Vecteezy) and direct Vecteezy metadata embedding.",
-    "shortDesc": "Generator judul, deskripsi & keyword otomatis berbasis AI untuk foto dan video, lengkap dengan ekspor CSV multi-platform (Adobe Stock, Shutterstock, Vecteezy) serta embed metadata langsung untuk Vecteezy.",
-    "highlightsEn": [
-      "AI title, description & ranked keyword generator for images and videos",
-      "Ready-to-upload CSV export (Adobe Stock, Shutterstock, Vecteezy) & Vecteezy embed",
-      "Runs directly in your browser using your own free Gemini API key"
-    ],
-    "highlights": [
-      "AI generator judul, deskripsi & keyword untuk gambar dan video",
-      "Ekspor CSV siap upload (Adobe Stock, Shutterstock, Vecteezy) & embed metadata Vecteezy",
-      "Berjalan langsung di browser menggunakan Gemini API key gratis"
-    ],
-    "compatibilityEn": "Lightweight web application running on modern browsers (Chrome, Edge, Safari, Firefox) across Windows/Mac PCs as well as Android/iOS phones.",
-    "compatibility": "Aplikasi web ringan yang berjalan di browser modern (Chrome, Edge, Safari, Firefox) pada PC, Laptop, maupun HP Android/iOS tanpa instalasi rumit.",
-    "packageIncludesEn": [
-      "Lifetime Access to ZK Web Metadata Web App",
-      "Multi-Platform CSV Export & Vecteezy Metadata Embed",
-      "Step-by-step Free Gemini API Key Setup Guide",
-      "Video Tutorial & Direct WhatsApp Support"
-    ],
-    "packageIncludes": [
-      "Akses Lifetime Aplikasi ZK Web Metadata",
-      "Template Ekspor CSV Multi-Platform & Embed Vecteezy",
-      "Panduan Mendapatkan Gemini API Key Gratis",
-      "Video Panduan Penggunaan & Support WhatsApp"
-    ]
-  },
-  {
-    "id": "adobe-stock-extension",
-    "name": "Adobe Stock Extension",
-    "price": 30000,
-    "priceUsd": 3,
-    "badge": "",
-    "badgeId": "",
-    "category": "Ekstensi Browser",
-    "image": "aset/adobe-extension.png",
-    "shortDescEn": "Browser extension for Chrome, Kiwi, and Quetta Browser that automatically fills titles, keywords, categories, and AI release disclosures right on the Adobe Stock contributor portal.",
-    "shortDesc": "Ekstensi Chrome, Kiwi, dan Quetta Browser untuk mengisi otomatis judul, keyword, kategori, dan pengaturan AI release langsung di portal kontributor Adobe Stock.",
-    "highlightsEn": [
-      "Auto-fill titles, keywords, categories & AI release settings on Adobe Stock",
-      "Compatible with Chrome/Edge on Desktop and Kiwi / Quetta Browser on Android",
-      "One-time payment lifetime license with unlimited usage"
-    ],
-    "highlights": [
-      "Isi otomatis judul, keyword, kategori & pengaturan AI release di Adobe Stock",
-      "Kompatibel dengan Google Chrome/Edge PC serta Kiwi & Quetta Browser Android",
-      "Lisensi Lifetime sekali bayar untuk penggunaan tanpa batas"
-    ],
-    "compatibilityEn": "Desktop (Google Chrome, Microsoft Edge, Brave) and Android Mobile (Kiwi Browser / Quetta Browser). Powered by your free Gemini API Key.",
-    "compatibility": "PC/Laptop (Google Chrome, Microsoft Edge, Brave) dan HP Android (Kiwi Browser / Quetta Browser). Menggunakan Gemini API Key gratis.",
-    "packageIncludesEn": [
-      "Adobe Stock Extension Package File (.ZIP)",
-      "Video Installation Guide for Desktop & Android",
-      "Free Gemini API Key Setup Guide",
-      "Future Updates & Technical Support via WhatsApp"
-    ],
-    "packageIncludes": [
-      "File Paket Ekstensi Adobe Stock (.ZIP)",
-      "Video Panduan Instalasi PC & HP Android",
-      "Panduan Setup Gemini API Key Gratis",
-      "Update Fitur & Dukungan Teknis via WhatsApp"
-    ]
-  },
-  {
-    "id": "pngtree-extension",
-    "name": "Pngtree Extension",
-    "price": 30000,
-    "priceUsd": 3,
-    "badge": "",
-    "badgeId": "",
-    "category": "Ekstensi Browser",
-    "image": "aset/pngtree-extension.png",
-    "shortDescEn": "Browser automation extension for Pngtree uploads—featuring instant AI metadata & tag generation, smart category matching, and faster batch upload workflows.",
-    "shortDesc": "Ekstensi otomatisasi browser untuk pengisian metadata Pngtree secara cepat, pemilihan kategori otomatis, dan alur upload massal (batch) lebih efisien.",
-    "highlightsEn": [
-      "Automated metadata & tag generation optimized for Pngtree guidelines",
-      "Fast category selection & streamlined batch upload workflow",
-      "Supports Desktop browsers as well as Kiwi/Quetta Browser on Android"
-    ],
-    "highlights": [
-      "Pengisian metadata & tag otomatis yang dioptimalkan untuk Pngtree",
-      "Pemilihan kategori cepat & mempercepat alur upload massal (batch)",
-      "Mendukung browser PC/Laptop maupun Kiwi/Quetta Browser di Android"
-    ],
-    "compatibilityEn": "Desktop (Google Chrome, Microsoft Edge, Brave) and Android Mobile (Kiwi Browser / Quetta Browser). Powered by your free Gemini API Key.",
-    "compatibility": "PC/Laptop (Google Chrome, Microsoft Edge, Brave) dan HP Android (Kiwi Browser / Quetta Browser). Menggunakan Gemini API Key gratis.",
-    "packageIncludesEn": [
-      "Pngtree Extension Package File (.ZIP)",
-      "Video Installation Guide for Desktop & Android",
-      "Free Gemini API Key Setup Guide",
-      "Future Updates & Technical Support via WhatsApp"
-    ],
-    "packageIncludes": [
-      "File Paket Ekstensi Pngtree (.ZIP)",
-      "Video Panduan Instalasi PC & HP Android",
-      "Panduan Setup Gemini API Key Gratis",
-      "Update Fitur & Dukungan Teknis via WhatsApp"
-    ]
-  },
-  {
-    "id": "auto-vector",
-    "name": "Auto Vector",
-    "price": 50000,
-    "priceUsd": 5,
-    "badge": "LIFETIME",
-    "badgeId": "LIFETIME",
-    "category": "Web App",
-    "image": "aset/auto-vector.png",
-    "shortDescEn": "Clean flat-vector generator & converter (ready for SVG/EPS export) without time-consuming manual tracing in Adobe Illustrator or CorelDRAW.",
-    "shortDesc": "Generator & konverter ilustrasi flat vector bersih (siap ekspor SVG/EPS) tanpa proses tracing manual yang memakan waktu di Adobe Illustrator atau CorelDRAW.",
-    "highlightsEn": [
-      "Generate clean, crisp flat-vector illustrations without manual tracing",
-      "Ready-to-export SVG/EPS files for Illustrator, CorelDRAW, or microstock",
-      "One-time payment lifetime access with no recurring subscription fees"
-    ],
-    "highlights": [
-      "Hasilkan ilustrasi flat vector bersih & rapi tanpa tracing manual",
-      "Siap ekspor ke format SVG/EPS untuk Illustrator, CorelDRAW, maupun microstock",
-      "Akses Lifetime sekali bayar tanpa biaya langganan bulanan"
-    ],
-    "compatibilityEn": "Runs in Desktop & Mobile browsers. Exported vector files can be opened and edited directly in Adobe Illustrator, CorelDRAW, or Inkscape.",
-    "compatibility": "Berjalan di browser PC/Laptop maupun HP. File vektor hasil ekspor dapat langsung dibuka dan diedit di Adobe Illustrator, CorelDRAW, atau Inkscape.",
-    "packageIncludesEn": [
-      "Full Lifetime Access to Auto Vector",
-      "Microstock-Standard SVG/EPS Export Guide",
-      "Free Future Feature Updates",
-      "Priority Technical Support via WhatsApp"
-    ],
-    "packageIncludes": [
-      "Akses Lifetime Penuh Auto Vector",
-      "Panduan Ekspor SVG/EPS Standar Microstock",
-      "Gratis Update Fitur Mendatang",
-      "Bantuan Teknis Prioritas via WhatsApp"
-    ]
-  }
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZK Creative Studio — Microstock Tools &amp; Extensions</title>
+<meta name="description" content="Microstock tools and browser extensions for Adobe Stock, Shutterstock, Pngtree, and Vecteezy. One-time payment, lifetime license. Rp30.000 or PayPal $5 per tool.">
+<link rel="canonical" href="https://zkcreativestudio.my.id/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZK Creative Studio — Microstock Tools &amp; Extensions">
+<meta property="og:description" content="AI metadata tools and browser extensions for microstock contributors. One-time payment, lifetime license.">
+<meta property="og:url" content="https://zkcreativestudio.my.id/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"ZK Creative Studio","url":"https://zkcreativestudio.my.id/","email":"muhimrone@gmail.com"},
+{"@type":"ItemList","name":"ZK Creative Studio Products","itemListElement":[
+{"@type":"Product","position":1,"name":"ZK Web Metadata","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},
+{"@type":"Product","position":2,"name":"Adobe Stock Extension","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},
+{"@type":"Product","position":3,"name":"Shutterstock Extension","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},
+{"@type":"Product","position":4,"name":"Pngtree Extension","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},
+{"@type":"Product","position":5,"name":"Vecteezy Extension","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},
+{"@type":"Product","position":6,"name":"Vector Magic / Auto Vector","offers":{"@type":"Offer","price":"30000","priceCurrency":"IDR","availability":"https://schema.org/InStock"}}
+]}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2563eb;--dark:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--green:#059669}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:40}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--dark)}
+.logo-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:11px 18px;font-size:14px;transition:.15s}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1d4ed8}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#047857}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--dark)}
+.btn-ghost:hover{border-color:#cbd5e1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.lang-toggle button{border:0;background:transparent;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+.lang-toggle button.active{background:var(--blue);color:#fff}
+.cart-count{background:#dc2626;color:#fff;border-radius:999px;font-size:11px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.hero{background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:24px;padding:34px 28px;margin:26px 0 22px}
+.pill{display:inline-block;background:#fff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.18;letter-spacing:-.02em;max-width:640px}
+.hero p{color:#475569;margin-top:12px;max-width:620px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;max-width:620px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.step b{display:block;font-size:13px}.step span{font-size:12px;color:var(--muted)}
+.step-num{width:26px;height:26px;border-radius:8px;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 7px}
+h2.section{font-size:22px;margin:30px 0 6px}
+p.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#bfdbfe;box-shadow:0 8px 24px rgba(37,99,235,.08)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px;flex-shrink:0}
+.badge-new{background:#dc2626;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:3px 9px}
+.badge-best{background:#f59e0b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:3px 9px}
+.card h3{font-size:17px}
+.cat{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.card p{font-size:13.5px;color:#475569;flex:1}
+.card ul{list-style:none;font-size:13px;color:#334155}
+.card ul li{padding-left:20px;position:relative;margin-top:5px}
+.card ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.price-row{display:flex;align-items:baseline;gap:9px;border-top:1px solid var(--line);padding-top:14px}
+.price{font-size:21px;font-weight:800}
+.price-usd{font-size:13px;color:var(--muted);font-weight:600}
+.lifetime{margin-left:auto;font-size:11px;font-weight:700;color:var(--green)}
+.card .btn{width:100%}
+.btn-added{background:#ecfdf5;color:var(--green);border:1px solid #a7f3d0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.remove-btn{border:0;background:#fef2f2;color:#dc2626;font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer}
+.totals{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.total-box{flex:1;min-width:180px;background:#eff6ff;border:1px solid #dbeafe;border-radius:14px;padding:14px}
+.total-box span{font-size:12px;color:#475569;display:block}
+.total-box b{font-size:20px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;background:#fff}
+input:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pay-option{border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff}
+.pay-option.selected{border-color:var(--blue);background:#eff6ff}
+.pay-option b{font-size:15px}.pay-option span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.pay-detail{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;font-size:14px}
+.pay-detail .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;word-break:break-all}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
+.confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.confirm-btns .btn{padding:15px;font-size:15px}
+.err{color:#dc2626;font-size:13px;font-weight:600;margin-top:12px;display:none}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+summary{font-weight:700;font-size:14.5px;cursor:pointer}
+details p{font-size:13.5px;color:#475569;margin-top:9px}
+footer{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:26px 0}
+.footer-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}.step{padding:10px 6px}form .row,.pay-options,.confirm-btns{grid-template-columns:1fr}.hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="/"><span class="logo-badge">ZK</span>ZK Creative Studio</a>
+<div class="nav-actions">
+<div class="lang-toggle"><button id="lang-en" class="active" onclick="setLang('en')">EN</button><button id="lang-id" onclick="setLang('id')">ID</button></div>
+<button class="btn btn-ghost" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})"><span data-en="Cart" data-id="Keranjang">Cart</span><span class="cart-count" id="cart-count">0</span></button>
+</div></div></header>
+
+<main class="wrap">
+<section class="hero">
+<span class="pill" data-en="Lifetime license · One-time payment · No subscription" data-id="Lisensi lifetime · Sekali bayar · Tanpa langganan">Lifetime license · One-time payment · No subscription</span>
+<h1 data-en="Microstock tools that save you hours of metadata work" data-id="Tools microstock yang menghemat waktu kerja metadata kamu">Microstock tools that save you hours of metadata work</h1>
+<p data-en="Pick your tools, pay with PayPal, QRIS, or Bank Mandiri, then confirm on WhatsApp or email. Your files and access are sent after payment is confirmed." data-id="Pilih tools-nya, bayar via PayPal, QRIS, atau Bank Mandiri, lalu konfirmasi via WhatsApp atau email. File dan akses dikirim setelah pembayaran terkonfirmasi.">Pick your tools, pay with PayPal, QRIS, or Bank Mandiri, then confirm on WhatsApp or email. Your files and access are sent after payment is confirmed.</p>
+<div class="steps">
+<div class="step"><div class="step-num">1</div><b data-en="Choose tools" data-id="Pilih tools">Choose tools</b><span data-en="Add to cart" data-id="Masukkan keranjang">Add to cart</span></div>
+<div class="step"><div class="step-num">2</div><b>PayPal / QRIS</b><span data-en="Easy payment" data-id="Bayar mudah">Easy payment</span></div>
+<div class="step"><div class="step-num">3</div><b data-en="Get your files" data-id="Terima file">Get your files</b><span data-en="Via WhatsApp &amp; email" data-id="Via WhatsApp &amp; email">Via WhatsApp &amp; email</span></div>
+</div>
+</section>
+
+<h2 class="section" data-en="All products" data-id="Semua produk">All products</h2>
+<p class="sub" data-en="Every tool is Rp30.000, or $5 via PayPal (PayPal price includes fees). One-time payment, lifetime license." data-id="Semua tools Rp30.000, atau $5 via PayPal (harga PayPal sudah termasuk biaya). Sekali bayar, lisensi lifetime.">Every tool is Rp30.000, or $5 via PayPal (PayPal price includes fees). One-time payment, lifetime license.</p>
+<div class="grid" id="product-grid"></div>
+
+<section id="checkout">
+<h2 class="section" data-en="Cart &amp; checkout" data-id="Keranjang &amp; checkout">Cart &amp; checkout</h2>
+<p class="sub" data-en="No account needed. Confirm your order on WhatsApp or email after paying." data-id="Tanpa perlu akun. Konfirmasi pesanan via WhatsApp atau email setelah membayar.">No account needed. Confirm your order on WhatsApp or email after paying.</p>
+<div class="panel">
+<div id="cart-items"><p class="empty" data-en="Your cart is empty. Add a tool above to get started." data-id="Keranjang kosong. Tambahkan tools di atas untuk mulai.">Your cart is empty. Add a tool above to get started.</p></div>
+<div class="totals">
+<div class="total-box"><span data-en="Total (QRIS / Bank Mandiri)" data-id="Total (QRIS / Bank Mandiri)">Total (QRIS / Bank Mandiri)</span><b id="total-idr">Rp0</b></div>
+<div class="total-box"><span data-en="Total (PayPal, fees included)" data-id="Total (PayPal, sudah termasuk biaya)">Total (PayPal, fees included)</span><b id="total-usd">$0</b></div>
+</div>
+
+<form id="checkout-form" novalidate>
+<div class="row">
+<div><label for="f-name" data-en="Full name" data-id="Nama lengkap">Full name</label><input type="text" id="f-name" autocomplete="name" placeholder="Your name"></div>
+<div><label for="f-email" data-en="Delivery email" data-id="Email pengiriman">Delivery email</label><input type="email" id="f-email" autocomplete="email" placeholder="you@email.com"></div>
+</div>
+<label for="f-wa" data-en="Your WhatsApp number" data-id="Nomor WhatsApp kamu">Your WhatsApp number</label>
+<input type="tel" id="f-wa" autocomplete="tel" placeholder="08xxxxxxxxxx / +62...">
+
+<label data-en="Payment method" data-id="Metode pembayaran">Payment method</label>
+<div class="pay-options">
+<div class="pay-option selected" id="opt-paypal" onclick="selectPay('paypal')"><b>PayPal</b><span data-en="$5 per tool, fees included · International" data-id="$5 per tools, sudah termasuk biaya · Internasional">$5 per tool, fees included · International</span></div>
+<div class="pay-option" id="opt-idr" onclick="selectPay('idr')"><b>QRIS / Bank Mandiri</b><span data-en="Rp30.000 per tool · Indonesia" data-id="Rp30.000 per tools · Indonesia">Rp30.000 per tool · Indonesia</span></div>
+</div>
+
+<div class="pay-detail" id="detail-paypal">
+<span data-en="Send PayPal payment to:" data-id="Kirim pembayaran PayPal ke:">Send PayPal payment to:</span><br>
+<span class="mono">muhimrone@gmail.com</span>
+<button type="button" class="btn btn-ghost" style="padding:7px 12px;font-size:12px;margin-left:8px" onclick="copyText('muhimrone@gmail.com',this)">Copy</button>
+<div style="margin-top:8px"><span data-en="Amount:" data-id="Jumlah:">Amount:</span> <b id="paypal-amount">$0</b> <span style="color:var(--muted);font-size:13px" data-en="($5 per tool, PayPal price includes fees)" data-id="($5 per tools, harga PayPal sudah termasuk biaya)">($5 per tool, PayPal price includes fees)</span></div>
+</div>
+
+<div class="pay-detail" id="detail-idr" style="display:none">
+<span data-en="Bank Mandiri transfer:" data-id="Transfer Bank Mandiri:">Bank Mandiri transfer:</span><br>
+<span class="mono">1640004580926</span>
+<button type="button" class="btn btn-ghost" style="padding:7px 12px;font-size:12px;margin-left:8px" onclick="copyText('1640004580926',this)">Copy</button>
+<div style="font-size:13px;color:var(--muted)">a.n. MUHAMAD IMRON</div>
+<div style="margin-top:8px"><span data-en="Amount:" data-id="Jumlah:">Amount:</span> <b id="idr-amount">Rp0</b></div>
+<div class="note"><strong>QRIS:</strong> <span data-en="Want to pay with QRIS? Confirm on WhatsApp first and we will send you the QRIS barcode. Bank Mandiri transfer works too." data-id="Mau bayar pakai QRIS? Konfirmasi dulu via WhatsApp, kami akan mengirim barcode QRIS-nya. Transfer Bank Mandiri juga bisa.">Want to pay with QRIS? Confirm on WhatsApp first and we will send you the QRIS barcode. Bank Mandiri transfer works too.</span></div>
+</div>
+
+<p class="err" id="form-err"></p>
+<div class="confirm-btns">
+<button type="button" class="btn btn-green" onclick="confirmOrder('wa')"><span data-en="Confirm on WhatsApp" data-id="Konfirmasi via WhatsApp">Confirm on WhatsApp</span></button>
+<button type="button" class="btn btn-blue" onclick="confirmOrder('email')"><span data-en="Confirm via Email" data-id="Konfirmasi via Email">Confirm via Email</span></button>
+</div>
+<p style="font-size:12.5px;color:var(--muted);margin-top:12px" data-en="After paying, tap a confirmation button and attach your payment screenshot. Files/access are sent to your email and WhatsApp once payment is verified." data-id="Setelah membayar, tekan tombol konfirmasi dan lampirkan screenshot pembayaran. File/akses dikirim ke email dan WhatsApp kamu setelah pembayaran terverifikasi.">After paying, tap a confirmation button and attach your payment screenshot. Files/access are sent to your email and WhatsApp once payment is verified.</p>
+</form>
+</div>
+</section>
+
+<h2 class="section">FAQ</h2>
+<details><summary data-en="How do I receive my files?" data-id="Bagaimana cara menerima file?">How do I receive my files?</summary>
+<p data-en="Pay with PayPal, QRIS, or Bank Mandiri, then confirm on WhatsApp or email with your payment screenshot. Once verified, your files and access are sent to your delivery email and WhatsApp, usually within a few hours during active hours." data-id="Bayar via PayPal, QRIS, atau Bank Mandiri, lalu konfirmasi via WhatsApp atau email dengan screenshot pembayaran. Setelah terverifikasi, file dan akses dikirim ke email dan WhatsApp kamu, biasanya dalam beberapa jam di jam aktif.">Pay with PayPal, QRIS, or Bank Mandiri, then confirm on WhatsApp or email with your payment screenshot. Once verified, your files and access are sent to your delivery email and WhatsApp, usually within a few hours during active hours.</p></details>
+<details><summary data-en="Is it really a one-time payment?" data-id="Benar sekali bayar saja?">Is it really a one-time payment?</summary>
+<p data-en="Yes. Every tool is Rp30.000 (or $5 via PayPal, fees included) with a lifetime license and no subscription. Future updates and WhatsApp support are included." data-id="Iya. Semua tools Rp30.000 (atau $5 via PayPal, sudah termasuk biaya) dengan lisensi lifetime tanpa langganan. Update berikutnya dan support WhatsApp sudah termasuk.">Yes. Every tool is Rp30.000 (or $5 via PayPal, fees included) with a lifetime license and no subscription. Future updates and WhatsApp support are included.</p></details>
+<details><summary data-en="Which browsers are supported?" data-id="Browser apa saja yang didukung?">Which browsers are supported?</summary>
+<p data-en="Web apps run in modern desktop and mobile browsers. Browser extensions work on Chrome/Edge on desktop and Kiwi/Quetta Browser on Android. Tools use your own free Gemini API key where AI generation is needed." data-id="Web app berjalan di browser desktop dan HP modern. Ekstensi browser bekerja di Chrome/Edge desktop dan Kiwi/Quetta Browser di Android. Tools memakai Gemini API key gratis milikmu sendiri untuk fitur AI.">Web apps run in modern desktop and mobile browsers. Browser extensions work on Chrome/Edge on desktop and Kiwi/Quetta Browser on Android. Tools use your own free Gemini API key where AI generation is needed.</p></details>
+<details><summary data-en="How can I pay?" data-id="Bisa bayar pakai apa saja?">How can I pay?</summary>
+<p data-en="International buyers: PayPal, $5 per tool including fees. Indonesian buyers: QRIS (barcode sent on WhatsApp) or Bank Mandiri transfer, Rp30.000 per tool." data-id="Pembeli luar negeri: PayPal, $5 per tools sudah termasuk biaya. Pembeli Indonesia: QRIS (barcode dikirim via WhatsApp) atau transfer Bank Mandiri, Rp30.000 per tools.">International buyers: PayPal, $5 per tool including fees. Indonesian buyers: QRIS (barcode sent on WhatsApp) or Bank Mandiri transfer, Rp30.000 per tool.</p></details>
+</main>
+
+<footer><div class="wrap footer-in">
+<div><strong style="color:var(--dark)">ZK Creative Studio</strong><br>© 2026 ZK Creative Studio. All rights reserved.</div>
+<nav class="footer-links">
+<a href="tentang.html">About</a>
+<a href="kontak.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+<a href="artikel-riset-adobe-stock.html" data-en="Adobe Stock Research Guide" data-id="Panduan Riset Adobe Stock">Adobe Stock Research Guide</a>
+<a href="https://wa.me/6289687204693?text=Hello%20ZK%20Creative%20Studio%2C%20I%20have%20a%20question%20about%20your%20microstock%20tools." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+</div></footer>
+
+<script>
+var PRICE_IDR = 30000, PRICE_USD = 5;
+var STORE_WA = "6289687204693", STORE_EMAIL = "muhimrone@gmail.com";
+var lang = "en", payMethod = "paypal";
+var cart = new Set();
+var orderId = "ZK-" + Math.floor(100000 + Math.random() * 900000);
+
+var PRODUCTS = [
+{id:"zk-web-metadata",name:"ZK Web Metadata",catEn:"Web App",catId:"Web App",icon:"ZK",color:"#059669",badge:"best",
+ descEn:"AI title, description, and keyword generator for images and videos, with CSV export for Adobe Stock, Shutterstock, and Vecteezy.",
+ descId:"Generator judul, deskripsi, dan keyword AI untuk gambar dan video, dengan ekspor CSV untuk Adobe Stock, Shutterstock, dan Vecteezy.",
+ pointsEn:["AI titles, descriptions & ranked keywords","CSV export for 3 platforms","Runs in your browser"],
+ pointsId:["Judul, deskripsi & keyword AI berurutan","Ekspor CSV untuk 3 platform","Berjalan di browser kamu"]},
+{id:"adobe-stock-extension",name:"Adobe Stock Extension",catEn:"Browser Extension",catId:"Ekstensi Browser",icon:"AS",color:"#2563eb",badge:"",
+ descEn:"Browser extension that auto-fills titles, keywords, and categories right on the Adobe Stock contributor portal.",
+ descId:"Ekstensi browser untuk mengisi otomatis judul, keyword, dan kategori langsung di portal kontributor Adobe Stock.",
+ pointsEn:["Auto-fill title, keywords & category","Chrome/Edge + Kiwi/Quetta Android","Lifetime license"],
+ pointsId:["Isi otomatis judul, keyword & kategori","Chrome/Edge + Kiwi/Quetta Android","Lisensi lifetime"]},
+{id:"shutterstock-extension",name:"Shutterstock Extension",catEn:"Browser Extension",catId:"Ekstensi Browser",icon:"SS",color:"#dc2626",badge:"new",
+ descEn:"Browser extension that helps auto-fill titles, keywords, and categories for your Shutterstock uploads.",
+ descId:"Ekstensi browser untuk membantu mengisi otomatis judul, keyword, dan kategori upload Shutterstock kamu.",
+ pointsEn:["Auto-fill title, keywords & category","Faster Shutterstock uploads","Lifetime license"],
+ pointsId:["Isi otomatis judul, keyword & kategori","Upload Shutterstock lebih cepat","Lisensi lifetime"]},
+{id:"pngtree-extension",name:"Pngtree Extension",catEn:"Browser Extension",catId:"Ekstensi Browser",icon:"PT",color:"#16a34a",badge:"",
+ descEn:"Browser extension that helps auto-fill metadata and tags for your Pngtree uploads.",
+ descId:"Ekstensi browser untuk membantu mengisi otomatis metadata dan tag upload Pngtree kamu.",
+ pointsEn:["Auto metadata & tags","Faster Pngtree uploads","Lifetime license"],
+ pointsId:["Metadata & tag otomatis","Upload Pngtree lebih cepat","Lisensi lifetime"]},
+{id:"vecteezy-extension",name:"Vecteezy Extension",catEn:"Browser Extension",catId:"Ekstensi Browser",icon:"VZ",color:"#7c3aed",badge:"new",
+ descEn:"Browser extension that helps auto-fill titles, keywords, and categories for your Vecteezy uploads.",
+ descId:"Ekstensi browser untuk membantu mengisi otomatis judul, keyword, dan kategori upload Vecteezy kamu.",
+ pointsEn:["Auto-fill title, keywords & category","Faster Vecteezy uploads","Lifetime license"],
+ pointsId:["Isi otomatis judul, keyword & kategori","Upload Vecteezy lebih cepat","Lisensi lifetime"]},
+{id:"vector-magic",name:"Vector Magic / Auto Vector",catEn:"Web App",catId:"Web App",icon:"VM",color:"#d97706",badge:"new",
+ descEn:"Flat-vector generator and converter with clean SVG/EPS export, without slow manual tracing.",
+ descId:"Generator dan konverter flat vector dengan ekspor SVG/EPS bersih, tanpa tracing manual yang lambat.",
+ pointsEn:["Clean flat-vector results","SVG/EPS export","Lifetime license"],
+ pointsId:["Hasil flat vector bersih","Ekspor SVG/EPS","Lisensi lifetime"]}
 ];
-  </script>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN STOREFRONT & CMS APPLICATION LOGIC                               -->
-  <!-- ===================================================================== -->
-  
+function fmtIDR(n){return "Rp" + n.toLocaleString("id-ID");}
+function t(en,id){return lang==="id"?id:en;}
 
-</body></html>
+function renderProducts(){
+  var html = "";
+  PRODUCTS.forEach(function(p){
+    var inCart = cart.has(p.id);
+    var badge = p.badge==="new" ? '<span class="badge-new">NEW</span>' :
+                p.badge==="best" ? '<span class="badge-best">'+t("BEST SELLER","TERLARIS")+'</span>' : "";
+    var points = (lang==="id"?p.pointsId:p.pointsEn).map(function(x){return "<li>"+x+"</li>";}).join("");
+    html += '<article class="card"><div class="card-top"><div class="icon" style="background:'+p.color+'">'+p.icon+'</div>'+badge+'</div>'
+      + '<div><div class="cat">'+(lang==="id"?p.catId:p.catEn)+'</div><h3>'+p.name+'</h3></div>'
+      + '<p>'+(lang==="id"?p.descId:p.descEn)+'</p><ul>'+points+'</ul>'
+      + '<div class="price-row"><span class="price">'+fmtIDR(PRICE_IDR)+'</span><span class="price-usd">/ PayPal $'+PRICE_USD+'</span><span class="lifetime">LIFETIME</span></div>'
+      + (inCart
+          ? '<button class="btn btn-added" onclick="toggleCart(\''+p.id+'\')">✓ '+t("In cart — tap to remove","Di keranjang — ketuk untuk hapus")+'</button>'
+          : '<button class="btn btn-blue" onclick="toggleCart(\''+p.id+'\')">'+t("Add to cart","Tambah ke keranjang")+'</button>')
+      + '</article>';
+  });
+  document.getElementById("product-grid").innerHTML = html;
+}
+
+function renderCart(){
+  var box = document.getElementById("cart-items");
+  document.getElementById("cart-count").textContent = cart.size;
+  if(cart.size===0){
+    box.innerHTML = '<p class="empty">'+t("Your cart is empty. Add a tool above to get started.","Keranjang kosong. Tambahkan tools di atas untuk mulai.")+'</p>';
+  } else {
+    var html = "";
+    PRODUCTS.forEach(function(p){
+      if(!cart.has(p.id)) return;
+      html += '<div class="cart-item"><span><strong>'+p.name+'</strong><br><span style="color:var(--muted);font-size:12.5px">'+fmtIDR(PRICE_IDR)+' / PayPal $'+PRICE_USD+'</span></span>'
+        + '<button class="remove-btn" onclick="toggleCart(\''+p.id+'\')">'+t("Remove","Hapus")+'</button></div>';
+    });
+    box.innerHTML = html;
+  }
+  var idr = cart.size * PRICE_IDR, usd = cart.size * PRICE_USD;
+  document.getElementById("total-idr").textContent = fmtIDR(idr);
+  document.getElementById("total-usd").textContent = "$" + usd;
+  document.getElementById("paypal-amount").textContent = "$" + usd;
+  document.getElementById("idr-amount").textContent = fmtIDR(idr);
+}
+
+function toggleCart(id){
+  if(cart.has(id)) cart.delete(id); else cart.add(id);
+  renderProducts(); renderCart();
+}
+
+function selectPay(m){
+  payMethod = m;
+  document.getElementById("opt-paypal").classList.toggle("selected", m==="paypal");
+  document.getElementById("opt-idr").classList.toggle("selected", m==="idr");
+  document.getElementById("detail-paypal").style.display = m==="paypal" ? "" : "none";
+  document.getElementById("detail-idr").style.display = m==="idr" ? "" : "none";
+}
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l==="en");
+  document.getElementById("lang-id").classList.toggle("active", l==="id");
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    el.innerHTML = l==="id" ? el.getAttribute("data-id") : el.getAttribute("data-en");
+  });
+  renderProducts(); renderCart();
+}
+
+function copyText(text, btn){
+  function done(){ var old = btn.textContent; btn.textContent = "✓"; setTimeout(function(){btn.textContent = old;}, 1500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+
+function confirmOrder(channel){
+  var err = document.getElementById("form-err");
+  var name = document.getElementById("f-name").value.trim();
+  var email = document.getElementById("f-email").value.trim();
+  var wa = document.getElementById("f-wa").value.trim();
+  function fail(msg){ err.textContent = msg; err.style.display = "block"; }
+  err.style.display = "none";
+  if(cart.size===0) return fail(t("Your cart is empty. Please add at least one tool.","Keranjang masih kosong. Tambahkan minimal satu tools."));
+  if(!name) return fail(t("Please enter your full name.","Isi nama lengkap dulu ya."));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(t("Please enter a valid delivery email.","Isi email pengiriman yang valid ya."));
+  if(wa.replace(/\D/g,"").length < 9) return fail(t("Please enter your WhatsApp number.","Isi nomor WhatsApp kamu ya."));
+
+  var items = PRODUCTS.filter(function(p){return cart.has(p.id);})
+    .map(function(p){return "- " + p.name + " (" + fmtIDR(PRICE_IDR) + " / $" + PRICE_USD + ")";}).join("\n");
+  var method = payMethod==="paypal" ? "PayPal" : "QRIS / Bank Mandiri";
+  var total = payMethod==="paypal" ? "$" + (cart.size*PRICE_USD) + " USD (fees included)" : fmtIDR(cart.size*PRICE_IDR);
+  var lines = [
+    "Hello ZK Creative Studio! I want to confirm my order:",
+    "",
+    "Order ID: #" + orderId,
+    "Name: " + name,
+    "Delivery email: " + email,
+    "WhatsApp: " + wa,
+    "",
+    "Products:",
+    items,
+    "",
+    "Payment method: " + method,
+    "Total: " + total,
+    "",
+    payMethod==="paypal"
+      ? "I have sent / will send the PayPal payment and attached the screenshot. Please send my files/access to the email above. Thank you!"
+      : "I have paid / want to pay via QRIS or Bank Mandiri and attached the screenshot. If QRIS, please send me the barcode. Please send my files/access to the email above. Thank you!"
+  ];
+  var msg = lines.join("\n");
+  if(channel==="wa"){
+    window.open("https://wa.me/" + STORE_WA + "?text=" + encodeURIComponent(msg), "_blank");
+  } else {
+    window.location.href = "mailto:" + STORE_EMAIL
+      + "?subject=" + encodeURIComponent("Order Confirmation #" + orderId + " — ZK Creative Studio")
+      + "&body=" + encodeURIComponent(msg);
+  }
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
