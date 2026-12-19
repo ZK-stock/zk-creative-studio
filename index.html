@@ -165,7 +165,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:
 <button type="button" class="btn btn-ghost" style="padding:7px 12px;font-size:12px;margin-left:8px" onclick="copyText('1640004580926',this)">Copy</button>
 <div style="font-size:13px;color:var(--muted)">a.n. MUHAMAD IMRON</div>
 <div style="margin-top:8px"><span data-en="Amount:" data-id="Jumlah:">Amount:</span> <b id="idr-amount">Rp0</b></div>
-<div class="note"><strong>QRIS:</strong> <span data-en="Want to pay with QRIS? Confirm on WhatsApp first and we will send you the QRIS barcode. Bank Mandiri transfer works too." data-id="Mau bayar pakai QRIS? Konfirmasi dulu via WhatsApp, kami akan mengirim barcode QRIS-nya. Transfer Bank Mandiri juga bisa.">Want to pay with QRIS? Confirm on WhatsApp first and we will send you the QRIS barcode. Bank Mandiri transfer works too.</span></div>
+<div class="note"><strong>QRIS Rp30.000:</strong> <span data-en="Scan this QRIS code to pay for 1 tool (Rp30.000). Buying more than 1 tool? Pay the total via Bank Mandiri transfer, or confirm on WhatsApp and we will send a QRIS code for your total." data-id="Scan QRIS ini untuk membayar 1 tools (Rp30.000). Beli lebih dari 1 tools? Bayar totalnya via transfer Bank Mandiri, atau konfirmasi via WhatsApp dan kami kirim QRIS sesuai total belanjamu.">Scan this QRIS code to pay for 1 tool (Rp30.000). Buying more than 1 tool? Pay the total via Bank Mandiri transfer, or confirm on WhatsApp and we will send a QRIS code for your total.</span><br><img src="aset/qris-30000.jpg" alt="QRIS Toko ZK Creative Rp30.000" style="display:block;width:100%;max-width:320px;margin:12px auto 4px;border-radius:12px;border:1px solid #e2e8f0"></div>
 </div>
 
 <p class="err" id="form-err"></p>
@@ -186,7 +186,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:
 <details><summary data-en="Which browsers are supported?" data-id="Browser apa saja yang didukung?">Which browsers are supported?</summary>
 <p data-en="Web apps run in modern desktop and mobile browsers. Browser extensions work on Chrome/Edge on desktop and Kiwi/Quetta Browser on Android. Tools use your own free Gemini API key where AI generation is needed." data-id="Web app berjalan di browser desktop dan HP modern. Ekstensi browser bekerja di Chrome/Edge desktop dan Kiwi/Quetta Browser di Android. Tools memakai Gemini API key gratis milikmu sendiri untuk fitur AI.">Web apps run in modern desktop and mobile browsers. Browser extensions work on Chrome/Edge on desktop and Kiwi/Quetta Browser on Android. Tools use your own free Gemini API key where AI generation is needed.</p></details>
 <details><summary data-en="How can I pay?" data-id="Bisa bayar pakai apa saja?">How can I pay?</summary>
-<p data-en="International buyers: PayPal, $5 per tool including fees. Indonesian buyers: QRIS (barcode sent on WhatsApp) or Bank Mandiri transfer, Rp30.000 per tool." data-id="Pembeli luar negeri: PayPal, $5 per tools sudah termasuk biaya. Pembeli Indonesia: QRIS (barcode dikirim via WhatsApp) atau transfer Bank Mandiri, Rp30.000 per tools.">International buyers: PayPal, $5 per tool including fees. Indonesian buyers: QRIS (barcode sent on WhatsApp) or Bank Mandiri transfer, Rp30.000 per tool.</p></details>
+<p data-en="International buyers: PayPal, $5 per tool including fees. Indonesian buyers: QRIS (scan the QRIS code at checkout) or Bank Mandiri transfer, Rp30.000 per tool." data-id="Pembeli luar negeri: PayPal, $5 per tools sudah termasuk biaya. Pembeli Indonesia: QRIS (scan kode QRIS di checkout) atau transfer Bank Mandiri, Rp30.000 per tools.">International buyers: PayPal, $5 per tool including fees. Indonesian buyers: QRIS (scan the QRIS code at checkout) or Bank Mandiri transfer, Rp30.000 per tool.</p></details>
 </main>
 
 <footer><div class="wrap footer-in">
@@ -352,7 +352,7 @@ function confirmOrder(channel){
     "",
     payMethod==="paypal"
       ? "I have sent / will send the PayPal payment and attached the screenshot. Please send my files/access to the email above. Thank you!"
-      : "I have paid / want to pay via QRIS or Bank Mandiri and attached the screenshot. If QRIS, please send me the barcode. Please send my files/access to the email above. Thank you!"
+      : "I have paid / want to pay via QRIS or Bank Mandiri and attached the screenshot. Please send my files/access to the email above. Thank you!"
   ];
   var msg = lines.join("\n");
   if(channel==="wa"){
